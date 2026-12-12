@@ -677,7 +677,7 @@ function fingering(midi) {
   function midiOf(n) { return n.midi === null ? null : n.midi - (cur.low ? 12 : 0); }
   function sayNote(midi) {
     var f = fingering(midi);
-    return PITCH[midi % 12] + (f ? " (" + f.replace("·", " string, finger ") + ")" : "");
+    return PITCH[midi % 12] + (f ? " (" + f.replace("·", " string, finger ").replace("finger 0", "open") + ")" : "");
   }
   function setNow(html, cls) { nowEl.className = "now" + (cls ? " " + cls : ""); nowEl.innerHTML = html; }
   function idleNow() {
